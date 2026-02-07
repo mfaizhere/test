@@ -2,6 +2,13 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import HorSlider from "./HorSlider";
 
+const data = [
+  { img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas", brand : "test", category : "first", mrp : "10", sellPrice : "10"},
+  { img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas", brand : "test", category : "first", mrp : "10" , sellPrice : "10"},
+  { img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas", brand : "test", category : "first", mrp : "10" , sellPrice : "10"},
+  { img: "/GenInfo/adidas.jpg", title: "Adidas", to: "/search/adidas", brand : "test", category : "first", mrp : "10" , sellPrice : "10"},
+];
+
 const ShopBy = ({ filter, title }) => {
   const [products, setProducts] = useState([]);
   const [error, setError] = useState(null);
@@ -9,6 +16,12 @@ const ShopBy = ({ filter, title }) => {
 
   useEffect(() => {
     let isMounted = true;
+    if(filter==="bestSellers"){
+      setProducts(data);
+      return () => {
+        isMounted = false;
+      };
+    }
     const fetchData = async () => {
       try {
         const res = await axios.get(
